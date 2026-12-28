@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090c">
+    <title>SYNC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Background video -->
+    <video id="backgroundVideo" autoplay muted loop playsinline>
+        <source src="assets/background.mp4" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
+    <div class="video-vignette"></div>
+
+    <!-- Lightning cursor -->
+    <div id="customCursor">
+        <span>ϟ</span>
+    </div>
+
+    <!-- INTRO SCREEN -->
+    <section id="introScreen" class="intro-screen">
+        <div class="intro-content">
+            <div class="intro-letter">S</div>
+            <h1 class="intro-title">SYNC</h1>
+
+            <button id="enterButton" class="enter-button">
+                <span class="enter-text">CLICK TO ENTER</span>
+                <span class="enter-arrow">↗</span>
+            </button>
+        </div>
+        <div class="intro-bottom">ESTABLISHING CONNECTION</div>
+    </section>
+
+    <!-- MAIN PROFILE -->
+    <main id="mainPage" class="main-page">
+
+        <section class="profile-card">
+
+            <div class="banner">
+                <img src="assets/banner.jpg" alt="SYNC banner">
+            </div>
+
+            <div class="profile-content">
+
+                <div class="avatar-container">
+                    <img id="avatar" src="" alt="Discord avatar">
+                    <div id="avatarFallback" class="avatar-fallback">S</div>
+                </div>
+
+                <h2 class="username">SYNC</h2>
+
+                <p class="description">
+                    Not everyone is meant to be understood.
+                    Some are simply meant to be remembered.
+                </p>
+
+                <!-- Discord presence -->
+                <div class="presence">
+                    <span id="statusDot" class="status-dot offline"></span>
+                    <span id="statusText">Connecting to Discord...</span>
+                </div>
+
+                <!-- Discord activity -->
+                <div id="activity" class="activity">
+                    <span class="activity-symbol">◈</span>
+                    <span id="activityText">Checking activity...</span>
+                </div>
+
+                <!-- Discord custom status -->
+                <div id="customStatus" class="custom-status">
+                    <span id="customStatusText"></span>
+                </div>
+
+                <!-- Profile views -->
+                <div class="views">
+                    <span class="views-label">PROFILE VIEWS</span>
+                    <div
+                        class="counterapi"
+                        ns="sync-profile"
+                        action="view"
+                        key="total-views"
+                        icon="eye"
+                        color="#c9eaff"
+                        bg="transparent"
+                        noLink="true"
+                    ></div>
+                </div>
+
+                <!-- Social links -->
+                <div class="social-links">
+
+                    <a class="social-link"
+                       href="https://discord.com/users/1509195995118829910"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Discord">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19.7 5.1A18.2 18.2 0 0 0 15.2 3.7l-.6 1.2a16.5 16.5 0 0 0-5.2 0l-.6-1.2a18.2 18.2 0 0 0-4.5 1.4C1.5 9.3.7 13.4 1.1 17.5a18.3 18.3 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.3 18.3 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.5 14.9c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Zm7 0c-1.1 0-2-.9-2-2.1s.9-2.1 2-2.1 2 .9 2 2.1-.9 2.1-2 2.1Z"/>
+                        </svg>
+                    </a>
+
+                    <a class="social-link"
+                       href="https://www.roblox.com/users/11932234723/profile"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Roblox">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5.2 1.8 22.2 5.2 18.8 22.2 1.8 18.8 5.2 1.8Zm3.1 6.3-1.2 6.1 6.1 1.2 1.2-6.1-6.1-1.2Z"/>
+                        </svg>
+                    </a>
+
+                    <a class="social-link"
+                       href="https://www.instagram.com/_almost.a.saint/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.7-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/>
+                        </svg>
+                    </a>
+
+                </div>
+
+                <a class="own-page"
+                   href="https://discord.gg/sBGnrb28py"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>GET YOUR OWN PAGE</span>
+                    <span class="arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Sound control -->
+    <button id="soundToggle" class="sound-toggle" type="button">
+        <span id="soundIcon">♪</span>
+        <span id="soundText">SOUND OFF</span>
+    </button>
+
+    <script src="https://counterapi.com/c.js" async></script>
+    <script src="script.js"></script>
+</body>
+</html>
